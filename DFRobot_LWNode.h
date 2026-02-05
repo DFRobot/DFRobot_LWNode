@@ -1,7 +1,7 @@
 /*!
  *@file DFRobot_LWNode.h
  *@brief Define the basic structure of class DFRobot_LWNode, the implementation of basic methods.
- *@details  
+ *@details
  *@copyright   Copyright (c) 2010 DFRobot Co.Ltd (http://www.dfrobot.com)
  *@license     The MIT license (MIT)
  *@author [fengli](li.feng@dfrobot.com)
@@ -9,8 +9,6 @@
  *@date  2023-12-26
  *@https://github.com/DFRobot/DFRobot_LWNode
 */
-
-
 
 #ifndef _DFROBOT_LORANWANNODE_H
 #define _DFROBOT_LORANWANNODE_H
@@ -24,7 +22,15 @@
 #include <stdint.h>
 // #define ENABLE_DBG
 #ifdef ENABLE_DBG
-#define LDBG(...)  {Serial.print("["); Serial.print(__FUNCTION__); Serial.print("(): "); Serial.print(__LINE__); Serial.print(" ] "); Serial.println(__VA_ARGS__);}
+#define LDBG(...)                \
+  {                              \
+    Serial.print("[");           \
+    Serial.print(__FUNCTION__);  \
+    Serial.print("(): ");        \
+    Serial.print(__LINE__);      \
+    Serial.print(" ] ");         \
+    Serial.println(__VA_ARGS__); \
+  }
 #else
 #define LDBG(...)
 #endif
@@ -34,74 +40,84 @@ typedef void rxCB(void *buffer, uint16_t size, int8_t rssi, int8_t snr);
 typedef void rxCB3(uint8_t from, void *buffer, uint16_t size, int8_t rssi, int8_t snr);
 typedef void buttonCallback(void);
 typedef void sendCallback(void);
-#define REG_WRITE_AT_LONG       0x39
-#define REG_WRITE_AT            0x40
-#define REG_READ_AT_LEN         0x41
-#define REG_READ_AT             0x42
-#define REG_READ_AT_LONG        0x43
-#define REG_READ_DATA           0x45
+#define REG_WRITE_AT_LONG 0x39
+#define REG_WRITE_AT      0x40
+#define REG_READ_AT_LEN   0x41
+#define REG_READ_AT       0x42
+#define REG_READ_AT_LONG  0x43
+#define REG_READ_DATA     0x45
 
 //该寄存器保存着，数据队列的个数，当主机发送读取这个寄存器时，不管上一个队列有没有读取完
 //都将切换到下一个数据
-#define REG_READ_NUM_QUEUE			0x46
+#define REG_READ_NUM_QUEUE 0x46
 //目前队列剩余长度
-#define REG_READ_DATA_LEN 			0x47
+#define REG_READ_DATA_LEN 0x47
 
-#define REG_READ_NEXT_DATA 			0x48
+#define REG_READ_NEXT_DATA 0x48
 /**
  * @brief Enumeration for device classes in LoRaWAN.
  */
 typedef enum {
-  CLASS_A, ///< Class A device
-  CLASS_C  ///< Class C device
+  CLASS_A,    ///< Class A device
+  CLASS_C     ///< Class C device
 } eDeviceClass_t;
 
 /**
  * @brief Enumeration for packet types in LoRaWAN.
  */
 typedef enum {
-  CONFIRMED_PACKET,   ///< Confirmed packet
-  UNCONFIRMED_PACKET  ///< Unconfirmed packet
+  CONFIRMED_PACKET,     ///< Confirmed packet
+  UNCONFIRMED_PACKET    ///< Unconfirmed packet
 } ePacketType_t;
 
 /**
  * @brief Enumeration for transmit power levels.
  */
 typedef enum {
-  DBM0 = 0,   ///< 0 dBm
-  DBM2 = 2,   ///< 2 dBm
-  DBM4 = 4,   ///< 4 dBm
-  DBM6 = 6,   ///< 6 dBm
-  DBM8 = 8,   ///< 8 dBm
-  DBM10 = 10, ///< 10 dBm
-  DBM12 = 12, ///< 12 dBm
-  DBM14 = 14, ///< 14 dBm
-  DBM16 = 16, ///< 16 dBm
-  DBM18 = 18, ///< 18 dBm
-  DBM20 = 20, ///< 20 dBm
-  DBM22 = 22, ///< 22 dBm
-  DBM24 = 24, ///< 24 dBm
-  DBM26 = 26, ///< 26 dBm
-  DBM28 = 28  ///< 28 dBm
+  DBM0  = 0,     ///< 0 dBm
+  DBM2  = 2,     ///< 2 dBm
+  DBM4  = 4,     ///< 4 dBm
+  DBM6  = 6,     ///< 6 dBm
+  DBM8  = 8,     ///< 8 dBm
+  DBM10 = 10,    ///< 10 dBm
+  DBM12 = 12,    ///< 12 dBm
+  DBM14 = 14,    ///< 14 dBm
+  DBM16 = 16,    ///< 16 dBm
+  DBM18 = 18,    ///< 18 dBm
+  DBM20 = 20,    ///< 20 dBm
+  DBM22 = 22,    ///< 22 dBm
+  DBM24 = 24,    ///< 24 dBm
+  DBM26 = 26,    ///< 26 dBm
+  DBM28 = 28     ///< 28 dBm
 } etxPower_t;
 
 /**
  * @brief Enumeration for LoRaWAN regions.
  */
 typedef enum {
-  EU868, ///< Europe 868 MHz
-  US915, ///< USA 915 MHz
-  CN470  ///< China 470 MHz
+  EU868,    ///< Europe 868 MHz
+  US915,    ///< USA 915 MHz
+  CN470     ///< China 470 MHz
 } eRegion_t;
 
 /**
  * @brief Enumeration for data rates.
  */
 typedef enum {
-  DR0, DR1, DR2, DR3, DR4, DR5, DR6, DR7, DR8, DR9, DR10, DR11, DR12
+  DR0,
+  DR1,
+  DR2,
+  DR3,
+  DR4,
+  DR5,
+  DR6,
+  DR7,
+  DR8,
+  DR9,
+  DR10,
+  DR11,
+  DR12
 } eDataRate_t;
-
-
 
 /**
  * @brief Represents a LoRaWAN node class.
@@ -119,9 +135,7 @@ public:
    * @param adr Adaptive Data Rate (default: true)
    * @param subBand Sub-band for CN470 and US915 (default: 11)
    */
-  LWNode(const uint8_t *appEui = nullptr, const uint8_t *appKey = nullptr,
-         eDeviceClass_t classType = CLASS_C, eDataRate_t dataRate = DR5,
-         etxPower_t txPower = DBM8, bool adr = true, uint8_t subBand = 11);
+  LWNode(const uint8_t *appEui = nullptr, const uint8_t *appKey = nullptr, eDeviceClass_t classType = CLASS_C, eDataRate_t dataRate = DR5, etxPower_t txPower = DBM8, bool adr = true, uint8_t subBand = 11);
 
   /**
    * @fn LWNode
@@ -135,9 +149,7 @@ public:
    * @param adr Adaptive Data Rate (default: true)
    * @param subBand Sub-band for CN470 and US915 (default: 11)
    */
-  LWNode(const uint32_t devAddr, const uint8_t *nwkSKey, const uint8_t *appSKey,
-         eDeviceClass_t classType = CLASS_C, eDataRate_t dataRate = DR5,
-         etxPower_t txPower = DBM8, bool adr = true, uint8_t subBand = 11);
+  LWNode(const uint32_t devAddr, const uint8_t *nwkSKey, const uint8_t *appSKey, eDeviceClass_t classType = CLASS_C, eDataRate_t dataRate = DR5, etxPower_t txPower = DBM8, bool adr = true, uint8_t subBand = 11);
 
   /**
    * @fn LWNode
@@ -331,7 +343,7 @@ public:
    * @return Returns true if successful, otherwise false
    */
   bool sendPacket(String data);
-  
+
   /**
    * @fn sendPacket
    * @brief Sends a string data packet to a specific address.
@@ -436,25 +448,22 @@ public:
    */
   virtual String readACK() = 0;
 
-  char _appeui[17], _appKey[33];
-  char _appeSKey[33], _nwkSKey[33];
-  bool _isOtaa = true;
+  char           _appeui[17], _appKey[33];
+  char           _appeSKey[33], _nwkSKey[33];
+  bool           _isOtaa = true;
   eDeviceClass_t _deviceClass;
-  eDataRate_t _dataRate = DR4;
+  eDataRate_t    _dataRate  = DR4;
   eDeviceClass_t _classType = CLASS_A;
-  etxPower_t _txPower;
-  bool _adr = false;
-  uint8_t _subBand = 0;
-  uint8_t _region = EU868;
-  uint32_t _devAddr;
-  uint8_t joinType = 1; // 0 ABP, 1 OTAA, 2 NONE
+  etxPower_t     _txPower;
+  bool           _adr     = false;
+  uint8_t        _subBand = 0;
+  uint8_t        _region  = EU868;
+  uint32_t       _devAddr;
+  uint8_t        joinType = 1;    // 0 ABP, 1 OTAA, 2 NONE
 
 public:
   uint8_t _from;
 };
-
-
-
 
 /**
  * @brief LoRaWAN node class for communication via UART.
@@ -473,9 +482,7 @@ public:
    * @param adr Adaptive Data Rate (default: true)
    * @param subBand Sub-band for CN470 and US915 (default: 11)
    */
-  DFRobot_LWNode_UART(const char *appEui = nullptr, const char *appKey = nullptr,
-                      eDeviceClass_t classType = CLASS_C, eDataRate_t dataRate = DR5,
-                      etxPower_t txPower = DBM8, bool adr = true, uint8_t subBand = 11);
+  DFRobot_LWNode_UART(const char *appEui = nullptr, const char *appKey = nullptr, eDeviceClass_t classType = CLASS_C, eDataRate_t dataRate = DR5, etxPower_t txPower = DBM8, bool adr = true, uint8_t subBand = 11);
 
   /**
    * @fn DFRobot_LWNode_UART
@@ -489,9 +496,7 @@ public:
    * @param adr Adaptive Data Rate (default: true)
    * @param subBand Sub-band for CN470 and US915 (default: 11)
    */
-  DFRobot_LWNode_UART(const uint32_t devAddr, const char *nwkSKey, const char *appSKey,
-                      eDeviceClass_t classType = CLASS_C, eDataRate_t dataRate = DR5,
-                      etxPower_t txPower = DBM8, bool adr = true, uint8_t subBand = 11);
+  DFRobot_LWNode_UART(const uint32_t devAddr, const char *nwkSKey, const char *appSKey, eDeviceClass_t classType = CLASS_C, eDataRate_t dataRate = DR5, etxPower_t txPower = DBM8, bool adr = true, uint8_t subBand = 11);
 
   /**
    * @fn DFRobot_LWNode_UART
@@ -547,10 +552,9 @@ public:
   String readACK();
 
 private:
-  Stream *s;    ///< UART communication stream
-  Stream *dbgs; ///< Debugging information stream
+  Stream *s;       ///< UART communication stream
+  Stream *dbgs;    ///< Debugging information stream
 };
-
 
 /**
  * @brief LoRaWAN node class for communication via IIC.
@@ -569,9 +573,7 @@ public:
    * @param adr Adaptive Data Rate (default: true)
    * @param subBand Sub-band for CN470 and US915 (default: 11)
    */
-  DFRobot_LWNode_IIC(const char *appEui = nullptr, const char *appKey = nullptr,
-                     eDeviceClass_t classType = CLASS_C, eDataRate_t dataRate =DR5,
-                     etxPower_t txPower = DBM8, bool adr = true, uint8_t subBand = 11);
+  DFRobot_LWNode_IIC(const char *appEui = nullptr, const char *appKey = nullptr, eDeviceClass_t classType = CLASS_C, eDataRate_t dataRate = DR5, etxPower_t txPower = DBM8, bool adr = true, uint8_t subBand = 11);
 
   /**
    * @fn DFRobot_LWNode_IIC
@@ -585,9 +587,7 @@ public:
    * @param adr Adaptive Data Rate (default: true)
    * @param subBand Sub-band for CN470 and US915 (default: 11)
    */
-  DFRobot_LWNode_IIC(const uint32_t devAddr, const char *nwkSKey, const char *appSKey,
-                     eDeviceClass_t classType = CLASS_C, eDataRate_t dataRate = DR5,
-                     etxPower_t txPower = DBM8, bool adr = true, uint8_t subBand = 11);
+  DFRobot_LWNode_IIC(const uint32_t devAddr, const char *nwkSKey, const char *appSKey, eDeviceClass_t classType = CLASS_C, eDataRate_t dataRate = DR5, etxPower_t txPower = DBM8, bool adr = true, uint8_t subBand = 11);
 
   /**
    * @fn DFRobot_LWNode_IIC
@@ -676,29 +676,28 @@ public:
    */
   String readLoraData();
 
-   /**
+  /**
    * @fn available
    * @brief Reads data from LoRaWAN and LoRa.
    * @return Data in string format.
    */
   uint8_t available();
 
-
-     /**
+  /**
    * @fn available
    * @brief Reads data from LoRaWAN and LoRa.
    * @return Data in string format.
    */
   int8_t readSNR();
 
-       /**
+  /**
    * @fn available
    * @brief Reads data from LoRaWAN and LoRa.
    * @return Data in string format.
    */
   int8_t readRSSI();
 
-       /**
+  /**
    * @fn available
    * @brief Reads data from LoRaWAN and LoRa.
    * @return Data in string format.
@@ -706,16 +705,13 @@ public:
   uint8_t readAddrFROM();
 
 private:
-  TwoWire *_pWire; ///< IIC communication object
-  uint8_t _deviceAddr; ///< IIC device address
-  Stream *dbgs; ///< Debugging information stream
+  TwoWire *_pWire;         ///< IIC communication object
+  uint8_t  _deviceAddr;    ///< IIC device address
+  Stream  *dbgs;           ///< Debugging information stream
 
-  int8_t SNR;
-  int8_t RSSI;
+  int8_t  SNR;
+  int8_t  RSSI;
   uint8_t FROM;
-  
 };
-
-
 
 #endif

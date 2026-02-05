@@ -211,7 +211,7 @@ To use this library, first download the library file, paste it into the \Arduino
    * @return Returns true if successful, otherwise false
    */
   bool sendPacket(String data);
-  
+
   /**
    * @fn sendPacket
    * @brief Sends a string data packet to a specific address.
@@ -306,11 +306,11 @@ To use this library, first download the library file, paste it into the \Arduino
 
 MCU                | Work Well    | Work Wrong   | Untested    | Remarks
 ------------------ | :----------: | :----------: | :---------: | -----
-Arduino Leonardo|      √       |              |             | 
-Arduino uno|      √       |              |             | 
-Arduino MEGA2560|      √       |              |             | 
-FireBeetle-ESP32|      √       |              |             | 
-Microbit|      √       |              |             | 
+Arduino Leonardo|      √       |              |             |
+Arduino uno|      √       |              |             |
+Arduino MEGA2560|      √       |              |             |
+FireBeetle-ESP32|      √       |              |             |
+Microbit|      √       |              |             |
 
 
 ## History
@@ -320,8 +320,3 @@ Microbit|      √       |              |             |
 ## Credits
 
 Written by fengli(li.feng@dfrobot.com), 2024.7.2 (Welcome to our [website](https://www.dfrobot.com/))
-
-
-
-
-
